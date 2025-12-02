@@ -1,169 +1,139 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quarterly Earnings — RevealJS</title>
 
-  <!-- RevealJS core styles (CDN) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css" id="theme">
-
-  <!-- Optional: Highlight.js default theme for code highlighting -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.8.0/styles/default.min.css">
+  <!-- RevealJS from CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/black.css" id="theme">
+  <!-- Highlight.js for code highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/default.min.css">
+  <!-- KaTeX for math rendering (used by Reveal math plugin) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
 
   <style>
-    /* Presentation-level custom styling */
-    .reveal { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
-    .chart { height: 360px; margin: 12px 0; }
-    .center { display:flex; align-items:center; justify-content:center; height:100%; }
-    .email { font-size:0.9rem; opacity:0.85; }
+    /* Small custom styling for footer */
+    .email-footer { position: fixed; right: 12px; bottom: 12px; font-size: 0.9rem; opacity: 0.85; }
   </style>
 </head>
 <body>
-  <div class="reveal">
-    <div class="slides">
 
-      <!-- Title slide -->
-      <section>
-        <h1>Quarterly Earnings Report</h1>
-        <h3>Interactive presentation (RevealJS)</h3>
-        <p class="email">Contact: 23f2000387@ds.study.iitm.ac.in</p>
-        <aside class="notes">Open with a short executive summary: revenue, margin, guidance. Mention ability to interact with charts.</aside>
-      </section>
+<div class="reveal">
+  <div class="slides">
 
-      <!-- Markdown slide (require plugin) -->
-      <section data-markdown>
-        <textarea data-template>
-## Key Highlights (Markdown)
+    <!-- Title slide -->
+    <section>
+      <h1>Quarterly Earnings Report</h1>
+      <h3>Modern interactive presentation — RevealJS</h3>
+      <p class="email-footer">Contact: 23f2000387@ds.study.iitm.ac.in</p>
+      <aside class="notes">Introduce yourself, mention role as technical consultant and goals of this deck.</aside>
+    </section>
 
-- Revenue grew **6.7%** QoQ
-- Net margin improved due to cost discipline
-- Guidance: modestly positive for next quarter
+    <!-- Markdown slide (uses Reveal's markdown plugin) -->
+    <section data-markdown>
+      <textarea data-template>
+## Highlights — Q3
 
----
+- Revenue growth: **+8.6% QoQ**
+- Net income: **₹X.XXB**
+- Key drivers:
+  1. Interest income expansion
+  2. Cost optimization initiatives
 
-## Action Items
-1. Continue cost optimization
-2. Accelerate product A rollout
-3. Prepare investor Q&A
-        </textarea>
-      </section>
+> Contact: 23f2000387@ds.study.iitm.ac.in
+      </textarea>
+      <aside class="notes">This slide is written in Markdown. Use it to call out headlines quickly.</aside>
+    </section>
 
-      <!-- Fragment / animated elements -->
-      <section>
-        <h2>Revenue Breakdown</h2>
-        <ul>
-          <li class="fragment">Product A — 48%</li>
-          <li class="fragment">Product B — 31%</li>
-          <li class="fragment">Services — 21%</li>
-        </ul>
-        <aside class="notes">Use fragments to reveal each slice while narrating cause for growth.</aside>
-      </section>
+    <!-- Slide with fragments (animated elements) -->
+    <section>
+      <h2>Top-level Metrics</h2>
+      <ul>
+        <li class="fragment">Total Revenue: <strong>₹12.4B</strong></li>
+        <li class="fragment">Operating Income: <strong>₹2.1B</strong></li>
+        <li class="fragment">EPS (diluted): <strong>₹3.45</strong></li>
+      </ul>
+      <aside class="notes">Use fragments to reveal metrics one-by-one while narrating context and key drivers.</aside>
+    </section>
 
-      <!-- Code sample with syntax highlighting -->
-      <section>
-        <h2>ETL Sample — Python</h2>
-        <pre><code class="language-python"># Load quarterly data
-import pandas as pd
+    <!-- Code sample with syntax highlighting -->
+    <section>
+      <h2>Sample: Calculating CAGR (Python)</h2>
+      <pre><code class="hljs language-python">def cagr(begin_value, end_value, periods):
+    """Compound Annual Growth Rate"""
+    return (end_value / begin_value) ** (1 / periods) - 1
 
-df = pd.read_csv('quarterly_revenue.csv')
-# simple aggregation
-summary = df.groupby('product')['revenue'].sum().reset_index()
-print(summary)
-        </code></pre>
-        <aside class="notes">Explain this simple ETL snippet: source, aggregation, and where results feed the visualization.</aside>
-      </section>
+# Example
+print(f"CAGR: {cagr(1000, 1500, 3):.2%}")</code></pre>
+      <aside class="notes">Show this code and explain how managers can reproduce growth calculations. Mention inputs and assumptions.</aside>
+    </section>
 
-      <!-- Math slide: financial formula -->
-      <section>
-        <h2>Financial Formula</h2>
-        <p>Return on Equity (ROE):</p>
-        <p>\[\mathrm{ROE} = \frac{\mathrm{Net\ Income}}{\mathrm{Average\ Shareholders'\ Equity}}\]</p>
-        <p>Discounted Cash Flow (single-period):</p>
-        <p>\[\mathrm{PV} = \frac{\mathrm{CF}_1}{(1 + r)^1} + \frac{\mathrm{CF}_2}{(1 + r)^2} + \dots\]</p>
-        <aside class="notes">Walk through ROE drivers and a simple DCF example; show sensitivity to discount rate r.</aside>
-      </section>
+    <!-- Math slide with formula (KaTeX via math plugin) -->
+    <section>
+      <h2>Financial Formula</h2>
+      <p>Return on Equity (ROE):</p>
+      <p class="fragment">\[\text{ROE} = \frac{\text{Net Income}}{\text{Average Shareholders' Equity}}\]</p>
+      <p class="fragment">DuPont Expansion:</p>
+      <p class="fragment">\[\text{ROE} = \text{Net Profit Margin} \times \text{Asset Turnover} \times \text{Equity Multiplier}\]</p>
+      <aside class="notes">Explain how ROE decomposes via DuPont analysis. Use it to discuss operational levers.</aside>
+    </section>
 
-      <!-- Speaker notes + live demo iframe (lazy loaded) -->
-      <section>
-        <h2>Live Dashboard (iframe)</h2>
-        <p>Interactive embed (lazy-loaded):</p>
-        <iframe data-src="https://observablehq.com/@example/mini-dashboard" width="900" height="500" data-preload></iframe>
-        <aside class="notes">If internet is unavailable, switch to the static chart slide. Point out filters and time ranges.</aside>
-      </section>
+    <!-- Slide demonstrating nested fragments and incremental reveal -->
+    <section>
+      <h2>Risk & Mitigations</h2>
+      <p class="fragment">1. Credit risk — tighten underwriting</p>
+      <p class="fragment">2. Market risk — hedge exposures</p>
+      <p class="fragment">3. Operational risk — automation & controls</p>
+      <aside class="notes">Each item appears as you click; discuss mitigation status and next steps.</aside>
+    </section>
 
-      <!-- Simple D3 placeholder that initializes on slide change -->
-      <section id="chart-slide">
-        <h2>Trend — Interactive Chart</h2>
-        <div id="d3-chart" class="chart"></div>
-        <p class="fragment">Use arrow keys to animate through time.</p>
-        <aside class="notes">Discuss notable peaks and troughs. Use fragments to highlight events.</aside>
-      </section>
+    <!-- Closing slide with action items and contact -->
+    <section>
+      <h2>Next Steps</h2>
+      <ol>
+        <li class="fragment">Deep-dive on loan growth drivers</li>
+        <li class="fragment">Approve FY roadmap</li>
+        <li class="fragment">Finalize investor Q&A</li>
+      </ol>
+      <p>Reach out: <a href="mailto:23f2000387@ds.study.iitm.ac.in">23f2000387@ds.study.iitm.ac.in</a></p>
+      <aside class="notes">Close with actions, owners, and deadlines. Thank the stakeholders.</aside>
+    </section>
 
-      <!-- Closing slide -->
-      <section>
-        <h2>Questions & Next Steps</h2>
-        <p>Thank you — contact: 23f2000387@ds.study.iitm.ac.in</p>
-        <aside class="notes">Open floor for Q&A and follow-ups.</aside>
-      </section>
-
-    </div>
   </div>
+</div>
 
-  <!-- RevealJS and plugins (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/markdown/markdown.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/highlight/highlight.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/math/math.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/notes/notes.js"></script>
+<!-- Reveal.js and plugins -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/markdown/markdown.esm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/notes/notes.esm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/math/math.esm.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
 
-  <!-- D3 for simple interactive placeholder (only minimal code included) -->
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-
-  <script>
-    // Initialize Reveal with useful plugins
-    Reveal.initialize({
-      width: 1280,
-      height: 720,
-      margin: 0.04,
-      controls: true,
-      progress: true,
-      history: true,
-      transition: 'slide',
-      plugins: [ RevealMarkdown, RevealHighlight, RevealMath, RevealNotes ]
-    });
-
-    // Minimal D3 demo for the "chart-slide"
-    function drawChart() {
-      const el = document.getElementById('d3-chart');
-      el.innerHTML = '';
-      const svg = d3.select(el).append('svg')
-        .attr('viewBox','0 0 800 200')
-        .attr('preserveAspectRatio','xMidYMid meet');
-
-      const data = [30, 80, 45, 60, 20, 90, 50];
-      const x = d3.scaleLinear().domain([0, data.length-1]).range([40,760]);
-      const y = d3.scaleLinear().domain([0,100]).range([160,20]);
-
-      const line = d3.line().x((d,i)=>x(i)).y(d=>y(d)).curve(d3.curveMonotoneX);
-      svg.append('path').attr('d', line(data)).attr('fill','none').attr('stroke','#333').attr('stroke-width',2);
-
-      // Circles as fragments (they appear when fragment shown)
-      svg.selectAll('circle')
-        .data(data)
-        .enter()
-        .append('circle')
-        .attr('cx',(d,i)=>x(i))
-        .attr('cy',d=>y(d))
-        .attr('r',6)
-        .attr('class','fragment');
+<script>
+  // Initialize Reveal
+  Reveal.initialize({
+    center: true,
+    hash: true,
+    plugins: [ RevealMarkdown, RevealNotes, RevealMath.KaTeX ],
+    slideNumber: true,
+    math: {
+      // Use KaTeX (bundled via CDN link)
+      katex: window.katex
     }
+  });
 
-    Reveal.on('slidechanged', function(evt) {
-      if (evt.currentSlide && evt.currentSlide.id === 'chart-slide') drawChart();
+  // Auto-highlight code blocks
+  document.addEventListener('DOMContentLoaded', (event) => {
+    document.querySelectorAll('pre code').forEach((block) => {
+      hljs.highlightBlock(block);
     });
+  });
+</script>
 
-  </script>
+<!-- KaTeX (for math rendering) -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
 </body>
 </html>
