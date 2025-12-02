@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quarterly Earnings — RevealJS</title>
+
+  <!-- RevealJS core styles (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css" id="theme">
+
+  <!-- Optional: Highlight.js default theme for code highlighting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.8.0/styles/default.min.css">
+
+  <style>
+    /* Presentation-level custom styling */
+    .reveal { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .chart { height: 360px; margin: 12px 0; }
+    .center { display:flex; align-items:center; justify-content:center; height:100%; }
+    .email { font-size:0.9rem; opacity:0.85; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Title slide -->
+      <section>
+        <h1>Quarterly Earnings Report</h1>
+        <h3>Interactive presentation (RevealJS)</h3>
+        <p class="email">Contact: 23f2000387@ds.study.iitm.ac.in</p>
+        <aside class="notes">Open with a short executive summary: revenue, margin, guidance. Mention ability to interact with charts.</aside>
+      </section>
+
+      <!-- Markdown slide (require plugin) -->
+      <section data-markdown>
+        <textarea data-template>
+## Key Highlights (Markdown)
+
+- Revenue grew **6.7%** QoQ
+- Net margin improved due to cost discipline
+- Guidance: modestly positive for next quarter
+
+---
+
+## Action Items
+1. Continue cost optimization
+2. Accelerate product A rollout
+3. Prepare investor Q&A
+        </textarea>
+      </section>
+
+      <!-- Fragment / animated elements -->
+      <section>
+        <h2>Revenue Breakdown</h2>
+        <ul>
+          <li class="fragment">Product A — 48%</li>
+          <li class="fragment">Product B — 31%</li>
+          <li class="fragment">Services — 21%</li>
+        </ul>
+        <aside class="notes">Use fragments to reveal each slice while narrating cause for growth.</aside>
+      </section>
+
+      <!-- Code sample with syntax highlighting -->
+      <section>
+        <h2>ETL Sample — Python</h2>
+        <pre><code class="language-python"># Load quarterly data
+import pandas as pd
+
+df = pd.read_csv('quarterly_revenue.csv')
+# simple aggregation
+summary = df.groupby('product')['revenue'].sum().reset_index()
+print(summary)
+        </code></pre>
+        <aside class="notes">Explain this simple ETL snippet: source, aggregation, and where results feed the visualization.</aside>
+      </section>
+
+      <!-- Math slide: financial formula -->
+      <section>
+        <h2>Financial Formula</h2>
+        <p>Return on Equity (ROE):</p>
+        <p>\[\mathrm{ROE} = \frac{\mathrm{Net\ Income}}{\mathrm{Average\ Shareholders'\ Equity}}\]</p>
+        <p>Discounted Cash Flow (single-period):</p>
+        <p>\[\mathrm{PV} = \frac{\mathrm{CF}_1}{(1 + r)^1} + \frac{\mathrm{CF}_2}{(1 + r)^2} + \dots\]</p>
+        <aside class="notes">Walk through ROE drivers and a simple DCF example; show sensitivity to discount rate r.</aside>
+      </section>
+
+      <!-- Speaker notes + live demo iframe (lazy loaded) -->
+      <section>
+        <h2>Live Dashboard (iframe)</h2>
+        <p>Interactive embed (lazy-loaded):</p>
+        <iframe data-src="https://observablehq.com/@example/mini-dashboard" width="900" height="500" data-preload></iframe>
+        <aside class="notes">If internet is unavailable, switch to the static chart slide. Point out filters and time ranges.</aside>
+      </section>
+
+      <!-- Simple D3 placeholder that initializes on slide change -->
+      <section id="chart-slide">
+        <h2>Trend — Interactive Chart</h2>
+        <div id="d3-chart" class="chart"></div>
+        <p class="fragment">Use arrow keys to animate through time.</p>
+        <aside class="notes">Discuss notable peaks and troughs. Use fragments to highlight events.</aside>
+      </section>
+
+      <!-- Closing slide -->
+      <section>
+        <h2>Questions & Next Steps</h2>
+        <p>Thank you — contact: 23f2000387@ds.study.iitm.ac.in</p>
+        <aside class="notes">Open floor for Q&A and follow-ups.</aside>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- RevealJS and plugins (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/notes/notes.js"></script>
+
+  <!-- D3 for simple interactive placeholder (only minimal code included) -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <script>
+    // Initialize Reveal with useful plugins
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      controls: true,
+      progress: true,
+      history: true,
+      transition: 'slide',
+      plugins: [ RevealMarkdown, RevealHighlight, RevealMath, RevealNotes ]
+    });
+
+    // Minimal D3 demo for the "chart-slide"
+    function drawChart() {
+      const el = document.getElementById('d3-chart');
+      el.innerHTML = '';
+      const svg = d3.select(el).append('svg')
+        .attr('viewBox','0 0 800 200')
+        .attr('preserveAspectRatio','xMidYMid meet');
+
+      const data = [30, 80, 45, 60, 20, 90, 50];
+      const x = d3.scaleLinear().domain([0, data.length-1]).range([40,760]);
+      const y = d3.scaleLinear().domain([0,100]).range([160,20]);
+
+      const line = d3.line().x((d,i)=>x(i)).y(d=>y(d)).curve(d3.curveMonotoneX);
+      svg.append('path').attr('d', line(data)).attr('fill','none').attr('stroke','#333').attr('stroke-width',2);
+
+      // Circles as fragments (they appear when fragment shown)
+      svg.selectAll('circle')
+        .data(data)
+        .enter()
+        .append('circle')
+        .attr('cx',(d,i)=>x(i))
+        .attr('cy',d=>y(d))
+        .attr('r',6)
+        .attr('class','fragment');
+    }
+
+    Reveal.on('slidechanged', function(evt) {
+      if (evt.currentSlide && evt.currentSlide.id === 'chart-slide') drawChart();
+    });
+
+  </script>
+</body>
+</html>
